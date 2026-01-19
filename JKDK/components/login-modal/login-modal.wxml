@@ -1,0 +1,26 @@
+<!-- components/login-modal/login-modal.wxml -->
+<view wx:if="{{show}}" class="login-modal">
+  <view class="modal-mask" bindtap="closeModal"></view>
+  <view class="modal-content">
+    <view class="modal-header">
+      <text class="modal-title">{{title}}</text>
+    </view>
+    <view class="modal-body">
+      <text class="modal-text">{{content}}</text>
+    </view>
+    <view class="modal-footer">
+      <button 
+        class="btn-cancel" 
+        bindtap="handleCancel"
+        hover-class="btn-hover"
+      >稍后再说</button>
+      <button 
+        class="btn-login" 
+        bindtap="handleLogin"
+        hover-class="btn-hover"
+        loading="{{isLogging}}"
+        disabled="{{isLogging}}"
+      >{{isLogging ? '登录中...' : '立即登录'}}</button>
+    </view>
+  </view>
+</view>

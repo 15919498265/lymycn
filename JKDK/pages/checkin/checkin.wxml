@@ -1,0 +1,39 @@
+<view class="container">
+  <view class="total-score-box">
+    <text class="total-title">今日累计计分</text>
+    <text class="total-num">{{totalScore}}</text>
+  </view>
+
+  <view class="items-box">
+    <view class="item" wx:for="{{checkinItems}}" wx:key="_id">
+      <text class="item-text">{{item.itemName}} ({{item.score}}分)</text>
+      <view class="btn-wrap">
+        <!-- 兼容写法：先判断selectedItems[item._id]是否存在，再判断isYes -->
+        <view 
+          class="yes-btn {{selectedItems[item._id] && selectedItems[item._id].isYes ? 'yes-active' : ''}} {{todayCheckedItems.includes(item._id) ? 'btn-disabled' : ''}}"
+          bindtap="onSelectYes"
+          data-id="{{item._id}}"
+          data-score="{{item.score}}"
+        >
+          是
+        </view>
+        <!-- 兼容写法：先判断存在，再判断isYes为false -->
+        <view 
+          class="no-btn {{selectedItems[item._id] && selectedItems[item._id].isYes === false ? 'no-active' : ''}} {{todayCheckedItems.includes(item._id) ? 'btn-disabled' : ''}}"
+          bindtap="onSelectNo"
+          data-id="{{item._id}}"
+          data-score="{{item.score}}"
+        >
+          否
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view 
+    class="submit-btn {{!totalScore ? 'submit-disabled' : ''}}"
+    bindtap="submitCheckin"
+  >
+    提交打卡
+  </view>
+</view>

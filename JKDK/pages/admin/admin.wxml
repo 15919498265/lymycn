@@ -1,0 +1,26 @@
+<view class="page-container">
+  <view wx:if="{{!isLogin}}" class="login-box">
+    <text style="font-size: 32rpx; font-weight: bold; margin-bottom: 40rpx; display: block;">后台管理验证</text>
+    <input 
+      type="password" 
+      placeholder="请输入后台密码" 
+      value="{{password}}" 
+      bindinput="inputPassword"
+      style="width: 80%; border: 1rpx solid #eee; padding: 20rpx; border-radius: 8rpx; margin-bottom: 20rpx;"
+    />
+    <button bindtap="checkPassword" style="width: 80%; background: #00aa00; color: #fff; border-radius: 8rpx;">验证密码</button>
+  </view>
+  <view wx:if="{{isLogin}}" class="admin-content">
+    <view class="card">
+      <text style="font-size: 28rpx; font-weight: bold; margin-bottom: 20rpx; display: block;">打卡项管理</text>
+      <button bindtap="addCheckinItem" style="background: #00b42a; color: #fff; border-radius: 8rpx;">新增打卡项</button>
+      <button bindtap="refreshCheckinItems" style="margin-top: 20rpx; background: #00aa00; color: #fff; border-radius: 8rpx;">刷新打卡项</button>
+    </view>
+    <view class="card" style="margin-top: 20rpx;">
+      <text style="font-size: 28rpx; font-weight: bold; margin-bottom: 20rpx; display: block;">当前打卡项</text>
+      <view wx:for="{{checkinItems}}" wx:key="_id" style="padding: 10rpx 0; border-bottom: 1rpx solid #eee;">
+        <text>{{item.itemName}}（+{{item.score}}分）</text>
+      </view>
+    </view>
+  </view>
+</view>

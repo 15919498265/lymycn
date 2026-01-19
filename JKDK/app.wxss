@@ -1,0 +1,29 @@
+/* app.wxss - 全局样式 */
+/* 自定义tabBar图标样式（可选） */
+
+/* 确保图标容器正确显示 */
+.tab-bar {
+    height: 100rpx;
+  }
+  
+  /* 如果图标尺寸不合适，可以通过这个类调整 */
+  .tab-bar-icon {
+    width: 48rpx;
+    height: 48rpx;
+  }
+  
+  /* 如果需要给tabBar添加阴影或边框 */
+  .tab-bar-container {
+    box-shadow: 0 -2rpx 10rpx rgba(0, 0, 0, 0.05);
+    border-top: 1rpx solid #f0f0f0;
+  }
+  
+  /* 活跃状态的文字样式 */
+  .tab-bar-text-active {
+    font-weight: bold;
+  }
+  
+  /* 非活跃状态的文字样式 */
+  .tab-bar-text {
+    font-weight: normal;
+  }

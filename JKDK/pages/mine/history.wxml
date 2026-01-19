@@ -1,0 +1,10 @@
+<!-- 在历史记录列表项中显示详细时间 -->
+<view class="history-item" wx:for="{{historyList}}" wx:key="_id">
+  <view class="history-header">
+    <text class="history-date">{{item.formattedDate || '未知日期'}}</text>
+    <text class="history-time">{{item.formattedTime || '未知时间'}}</text>
+  </view>
+  <view class="history-content">
+    <text class="history-score">+{{item.totalScore || 0}}分</text>
+  </view>
+</view>

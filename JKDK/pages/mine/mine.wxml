@@ -1,0 +1,73 @@
+<view class="mine-container">
+  <!-- 加载状态 -->
+  <view wx:if="{{isLoading}}" class="loading-container">
+    <text class="loading-text">加载中...</text>
+  </view>
+  
+  <view wx:else class="content">
+    <!-- 模块1: 头像/昵称 -->
+    <view class="user-info">
+      <image 
+        class="avatar"
+        src="{{avatarUrl}}"
+      ></image>
+      
+      <view class="user-detail">
+        <text class="nickname">{{nickName}}</text>
+        <text class="login-status">{{hasLogin ? '已登录' : '未登录'}}</text>
+      </view>
+    </view>
+
+    <!-- 重新授权按钮（当用户信息不完整时显示） -->
+    <view wx:if="{{hasLogin && (nickName === '微信用户' || avatarUrl === '/images/default-avatar.png')}}" 
+          class="reauth-container">
+      <button 
+        class="reauth-btn" 
+        bindtap="handleReAuthorize"
+        hover-class="btn-hover"
+        loading="{{isLogging}}"
+        disabled="{{isLogging}}"
+      >
+        <text class="reauth-icon">🔄</text>
+        <text class="reauth-text">{{isLogging ? '授权中...' : '重新获取微信信息'}}</text>
+      </button>
+    </view>
+
+    <!-- 模块3: 历史打卡记录 -->
+    <view class="action-card" bindtap="goHistory">
+      <view class="action-item">
+        <view class="action-left">
+          <text class="action-icon">📋</text>
+          <text class="action-text">历史打卡记录</text>
+        </view>
+        <view class="action-right">
+          <text class="action-arrow">›</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 模块4: 退出按钮 -->
+    <view wx:if="{{hasLogin}}" class="logout-container">
+      <button 
+        class="logout-btn" 
+        bindtap="handleLogout"
+        hover-class="btn-hover"
+      >
+        退出登录
+      </button>
+    </view>
+    
+    <!-- 登录按钮（未登录时显示） -->
+    <view wx:else class="login-container">
+      <button 
+        class="login-btn" 
+        bindtap="handleLogin"
+        hover-class="btn-hover"
+        loading="{{isLogging}}"
+        disabled="{{isLogging}}"
+      >
+        {{isLogging ? '登录中...' : '点击登录'}}
+      </button>
+    </view>
+  </view>
+</view>

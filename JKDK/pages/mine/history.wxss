@@ -1,0 +1,49 @@
+.container {
+    padding: 20rpx;
+    background-color: #f5f7fa;
+    min-height: 100vh;
+  }
+  .total-score {
+    text-align: center;
+    padding: 20rpx 0;
+    font-size: 32rpx;
+    font-weight: bold;
+    color: #333;
+  }
+  .total-score .score {
+    color: #00aa00;
+  }
+  .history-list {
+    margin-top: 20rpx;
+  }
+  .history-item {
+    background: #fff;
+    padding: 20rpx;
+    border-radius: 10rpx;
+    margin-bottom: 10rpx;
+  }
+  .date {
+    font-size: 28rpx;
+    color: #666;
+    margin-bottom: 10rpx;
+  }
+  .day-score {
+    font-size: 26rpx;
+    color: #333;
+    margin-bottom: 10rpx;
+  }
+  .items {
+    margin-top: 10rpx;
+  }
+  .item {
+    display: flex;
+    justify-content: space-between;
+    font-size: 24rpx;
+    padding: 5rpx 0;
+  }
+  .item .yes {
+    color: #07c160;
+  }
+  .item .no {
+    color: #f53f3f;
+  }
